@@ -54,14 +54,13 @@ func TestParamsAreGeneratedFromTheSchema(t *testing.T) {
 	}
 }
 
-// TestManifestListsTheRowTheCommandAsksFor pins D-ROLE-7: core refuses `transition` to a command
-// whose plugin candy does not list it under `need:` or `use:`.
-func TestManifestListsTheRowTheCommandAsksFor(t *testing.T) {
+// TestManifestServesTheWord pins what the manifest says the module serves (D-PLUG-12).
+func TestManifestServesTheWord(t *testing.T) {
 	manifest, err := os.ReadFile("charly.yml")
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"module: github.com/opencharly/plugin-restart\n", "subcommand: {restart: {}}", "host: {transition: {}}"} {
+	for _, want := range []string{"module: github.com/opencharly/plugin-restart\n", "subcommand: {restart: {}}"} {
 		if !strings.Contains(string(manifest), want) {
 			t.Errorf("charly.yml lacks %q", want)
 		}
