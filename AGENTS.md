@@ -6,11 +6,12 @@ its plugin candy (DESIGN §4.1).
 
 Canonical files:
 
-- `charly.yml` — the `plugin-restart:` plugin candy (`module:`, `provide:`, `need:`, `step:`) and the
+- `charly.yml` — the `plugin-restart:` plugin candy (`module:`, `provide:`, `need:`) and the
   `restart` skill node.
 - `plugin.go` — `NewMeta()` / `NewServer()` and the `run` row.
 - `command.go` — the two transitions.
 - `schema/restart.cue` — `#RestartSubcommand` (D-CLI-8).
+- `params/cue_types_gen.go` — generated from the schema; never edited by hand.
 - `.agents/skills/restart/SKILL.md` — the `charly restart` reference.
 - `README.md` — user overview only.
 
@@ -23,8 +24,9 @@ Canonical files:
 
 ## Build / validate / test
 
-- `go build ./...` and `go test ./...` at the repo root. No code is generated from the schema: core
-  reads `schema/restart.cue` itself, and `command.go` holds the matching Go type by hand.
+- `charly candy params plugin-restart` regenerates `params/` from `schema/restart.cue`; run it after
+  any change of the schema, and commit the result.
+- `go build ./...` and `go test ./...` at the repo root.
 - `charly box validate` at the repo root.
 - The merge gate is the org-wide `charly/pr-validator` (`validate / validate`); this repo has no
   per-repo gate.

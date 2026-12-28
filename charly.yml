@@ -15,14 +15,6 @@ plugin-restart:
         subcommand: {restart: {}}
     need:
         host: {transition: {}}
-    step:
-        - check: the restart command is one Go module at the repository root with its typed command definition
-          command: |
-            set -eu
-            test -f go.mod
-            grep -q '^module github.com/opencharly/plugin-restart$' go.mod
-            grep -q '#RestartSubcommand: schema.#CommandRow' schema/restart.cue
-            grep -q 'subcommand: {restart: {}}' charly.yml
 restart-skill:
     skill:
         description: Stop a deployment and start it again with `charly restart <deployment>`, keeping what is on its disk.

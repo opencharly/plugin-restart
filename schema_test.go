@@ -8,6 +8,7 @@ import (
 	"cuelang.org/go/cue"
 	"cuelang.org/go/cue/cuecontext"
 	"github.com/opencharly/spec/schemacompose"
+	"github.com/opencharly/spec/schemaparams"
 )
 
 // TestRestartSubcommandIsACommandRow validates the schema the way core reads it: the plugin module
@@ -35,6 +36,21 @@ func TestRestartSubcommandIsACommandRow(t *testing.T) {
 	}
 	if len(def.Doc()) == 0 {
 		t.Error("#RestartSubcommand has no doc comment")
+	}
+}
+
+// TestParamsAreGeneratedFromTheSchema fails when params/ is not what the schema generates (D-LAW-4).
+func TestParamsAreGeneratedFromTheSchema(t *testing.T) {
+	want, err := schemaparams.Generate("schema", "params")
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := os.ReadFile("params/cue_types_gen.go")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(got) != string(want) {
+		t.Error("params/cue_types_gen.go differs from the schema: run `charly candy params plugin-restart`")
 	}
 }
 
