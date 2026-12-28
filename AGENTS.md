@@ -2,7 +2,7 @@
 
 Standalone plugin repo owning the `charly restart` command (`subcommand:restart`). The plugin is the
 Go module `github.com/opencharly/plugin-restart` at the repository root, and the root `charly.yml` is
-its plugin candy (D-PLUG-1).
+its plugin candy (D-PLUG-12).
 
 Canonical files:
 

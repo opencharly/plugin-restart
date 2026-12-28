@@ -1,7 +1,7 @@
 repo: opencharly/plugin-restart
 
 # The plugin-restart repository: the one plugin candy serving the `restart` word (D-PLUG-1).
-# `module:` names the Go module that serves it and `provide:` is its manifest (D-PLUG-1). The command
+# `module:` names the Go module that serves it and `provide:` is its manifest (D-PLUG-12). The command
 # asks core only for a driver method, `transition`, which needs no listing (D-ROLE-7).
 plugin-restart:
     description: |-

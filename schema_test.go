@@ -54,7 +54,7 @@ func TestParamsAreGeneratedFromTheSchema(t *testing.T) {
 	}
 }
 
-// TestManifestServesTheWord pins what the manifest says the module serves (D-PROTO-5).
+// TestManifestServesTheWord pins what the manifest says the module serves (D-PLUG-12).
 func TestManifestServesTheWord(t *testing.T) {
 	manifest, err := os.ReadFile("charly.yml")
 	if err != nil {
